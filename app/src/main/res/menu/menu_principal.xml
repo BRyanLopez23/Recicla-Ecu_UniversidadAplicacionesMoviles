@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/menu_registro"
+        android:title="Crear Cuenta"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_gestion_usuarios"
+        android:title="Gestión de Usuarios (Admin)"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_puntos"
+        android:title="Puntos de Reciclaje"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_recolecciones"
+        android:title="Recolecciones"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_acerca_de"
+        android:title="Acerca de"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_salir"
+        android:title="Salir"
+        app:showAsAction="never" />
+
+</menu>

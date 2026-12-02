@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true"
+    android:background="@drawable/reciclaje02">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbarGestionUsuarios"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/verde_primario"
+        app:title="Gestión de Usuarios (Admin)"
+        app:titleTextColor="@color/white"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="Recicla-Ecu"
+                android:textColor="@color/verde_oscuro"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <!-- Tarjeta 1: Formulario Exclusivo de Registro (Admin) -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@color/verde_tarjeta"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="8dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Registrar Nuevo Usuario"
+                        android:textSize="19sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/texto_oscuro"
+                        android:layout_gravity="center"
+                        android:layout_marginBottom="16dp" />
+
+                    <EditText
+                        android:id="@+id/txtCedulaAdmin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Cédula (10 dígitos):"
+                        android:inputType="number"
+                        android:maxLength="10"
+                        android:background="@color/white"
+                        android:elevation="2dp"
+                        android:textColor="@color/black"
+                        android:textColorHint="#666666"
+                        android:layout_marginBottom="14dp"
+                        android:padding="14dp" />
+
+                    <EditText
+                        android:id="@+id/txtUsuarioAdmin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Usuario:"
+                        android:inputType="text"
+                        android:background="@color/white"
+                        android:elevation="2dp"
+                        android:textColor="@color/black"
+                        android:textColorHint="#666666"
+                        android:layout_marginBottom="14dp"
+                        android:padding="14dp" />
+
+                    <EditText
+                        android:id="@+id/txtClaveAdmin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Contraseña:"
+                        android:inputType="textPassword"
+                        android:background="@color/white"
+                        android:elevation="2dp"
+                        android:textColor="@color/black"
+                        android:textColorHint="#666666"
+                        android:layout_marginBottom="14dp"
+                        android:padding="14dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Rol del Usuario:"
+                        android:textColor="@color/black"
+                        android:textStyle="bold"
+                        android:paddingStart="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:textSize="14sp" />
+
+                    <Spinner
+                        android:id="@+id/spnRolAdmin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/white"
+                        android:elevation="2dp"
+                        android:layout_marginBottom="14dp"
+                        android:padding="14dp"
+                        android:entries="@array/lista_roles" />
+
+                    <EditText
+                        android:id="@+id/txtNombresAdmin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Nombres:"
+                        android:inputType="textPersonName"
+                        android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZáéíóúÁÉÍÓÚñÑ "
+                        android:background="@color/white"
+                        android:elevation="2dp"
+                        android:textColor="@color/black"
+                        android:textColorHint="#666666"
+                        android:layout_marginBottom="14dp"
+                        android:padding="14dp" />
+
+                    <EditText
+                        android:id="@+id/txtApellidosAdmin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Apellidos:"
+                        android:inputType="textPersonName"
+                        android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZáéíóúÁÉÍÓÚñÑ "
+                        android:background="@color/white"
+                        android:elevation="2dp"
+                        android:textColor="@color/black"
+                        android:textColorHint="#666666"
+                        android:layout_marginBottom="14dp"
+                        android:padding="14dp" />
+
+                    <EditText
+                        android:id="@+id/txtEdadAdmin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Edad:"
+                        android:inputType="number"
+                        android:maxLength="3"
+                        android:background="@color/white"
+                        android:elevation="2dp"
+                        android:textColor="@color/black"
+                        android:textColorHint="#666666"
+                        android:layout_marginBottom="14dp"
+                        android:padding="14dp" />
+
+                    <Spinner
+                        android:id="@+id/spnNacionalidadAdmin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/white"
+                        android:elevation="2dp"
+                        android:layout_marginBottom="14dp"
+                        android:padding="14dp"
+                        android:entries="@array/lista_nacionalidades" />
+
+                    <Spinner
+                        android:id="@+id/spnGeneroAdmin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/white"
+                        android:elevation="2dp"
+                        android:layout_marginBottom="14dp"
+                        android:padding="14dp"
+                        android:entries="@array/lista_genero" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Estado Civil:"
+                        android:textColor="@color/black"
+                        android:textStyle="bold"
+                        android:paddingStart="4dp"
+                        android:layout_marginBottom="6dp"
+                        android:textSize="15sp" />
+
+                    <RadioGroup
+                        android:id="@+id/rgEstadoCivilAdmin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/white"
+                        android:elevation="2dp"
+                        android:padding="10dp"
+                        android:layout_marginBottom="14dp"
+                        android:orientation="vertical">
+
+                        <RadioButton
+                            android:id="@+id/rbSolteroAdmin"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Soltero/a"
+                            android:checked="true" />
+
+                        <RadioButton
+                            android:id="@+id/rbCasadoAdmin"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Casado/a" />
+
+                        <RadioButton
+                            android:id="@+id/rbDivorciadoAdmin"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Divorciado/a" />
+
+                        <RadioButton
+                            android:id="@+id/rbViudoAdmin"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Viudo/a" />
+
+                        <RadioButton
+                            android:id="@+id/rbOtroAdmin"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Otro" />
+                    </RadioGroup>
+
+                    <EditText
+                        android:id="@+id/txtFechaNacimientoAdmin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Fecha de Nacimiento"
+                        android:background="@color/white"
+                        android:elevation="2dp"
+                        android:textColor="@color/black"
+                        android:textColorHint="#666666"
+                        android:padding="14dp"
+                        android:layout_marginBottom="14dp"
+                        android:focusable="false"
+                        android:clickable="true"
+                        android:drawableEnd="@android:drawable/ic_menu_today" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Nivel de Inglés:"
+                        android:textColor="@color/black"
+                        android:textStyle="bold"
+                        android:paddingStart="4dp"
+                        android:layout_marginBottom="6dp"
+                        android:textSize="15sp" />
+
+                    <RatingBar
+                        android:id="@+id/rbNivelInglesAdmin"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginBottom="18dp"
+                        android:numStars="5"
+                        android:stepSize="1"
+                        android:rating="0" />
+
+                    <Button
+                        android:id="@+id/btnCrearUsuarioAdmin"
+                        android:layout_width="match_parent"
+                        android:layout_height="54dp"
+                        android:text="Registrar Usuario"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:backgroundTint="@color/verde_primario"
+                        app:cornerRadius="12dp"
+                        android:layout_marginBottom="10dp" />
+
+                    <Button
+                        android:id="@+id/btnIrBuscarUsuarioAdmin"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:text="Buscar / Actualizar / Eliminar"
+                        android:textColor="@color/white"
+                        android:textStyle="bold"
+                        android:backgroundTint="@color/azul_accion"
+                        app:cornerRadius="12dp"
+                        android:layout_marginBottom="10dp" />
+
+                    <Button
+                        android:id="@+id/btnRecuperarArchivoAdmin"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="Recuperar Archivo (.txt)"
+                        android:textColor="@color/white"
+                        android:textStyle="bold"
+                        android:backgroundTint="@color/verde_oscuro"
+                        app:cornerRadius="12dp"
+                        android:layout_marginBottom="10dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnLimpiarAdmin"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Limpiar"
+                            android:textColor="@color/white"
+                            android:textStyle="bold"
+                            app:cornerRadius="12dp"
+                            android:backgroundTint="@color/gris_neutro" />
+
+                        <Space
+                            android:layout_width="10dp"
+                            android:layout_height="wrap_content" />
+
+                        <Button
+                            android:id="@+id/btnRegresarAdmin"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Regresar"
+                            android:textColor="@color/white"
+                            android:textStyle="bold"
+                            app:cornerRadius="12dp"
+                            android:backgroundTint="@color/azul_accion" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Tarjeta 2: Lista visible de todos los usuarios registrados -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                app:cardBackgroundColor="@color/verde_suave"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="6dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Todos los Usuarios Registrados"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/verde_oscuro"
+                        android:gravity="center" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="12dp"
+                        android:text="Toque un usuario para buscarlo, actualizarlo o eliminarlo"
+                        android:textSize="12sp"
+                        android:textColor="#444444"
+                        android:gravity="center" />
+
+                    <TextView
+                        android:id="@+id/tvSinUsuariosAdmin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="12dp"
+                        android:gravity="center"
+                        android:text="No hay usuarios registrados."
+                        android:textColor="#555555"
+                        android:textSize="14sp"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:id="@+id/layoutListaUsuariosAdmin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

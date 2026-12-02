@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true"
+    android:background="@drawable/reciclaje02">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbarBuscarPunto"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/verde_primario"
+        app:title="Buscar y Gestionar Punto"
+        app:titleTextColor="@color/white"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="Recicla-Ecu"
+                android:textColor="@color/verde_oscuro"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="24dp"
+                app:cardBackgroundColor="@color/verde_tarjeta"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="8dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Buscar, Actualizar o Eliminar"
+                        android:textSize="19sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/texto_oscuro"
+                        android:layout_gravity="center"
+                        android:layout_marginBottom="16dp" />
+
+                    <!-- Sección de Búsqueda -->
+                    <EditText
+                        android:id="@+id/txtIdBuscarPunto"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Ingrese ID del Punto"
+                        android:inputType="number"
+                        android:background="@color/white"
+                        android:elevation="2dp"
+                        android:textColor="@color/black"
+                        android:textColorHint="#666666"
+                        android:layout_marginBottom="10dp"
+                        android:padding="14dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="16dp">
+
+                        <Button
+                            android:id="@+id/btnBuscarPorIdPunto"
+                            android:layout_width="0dp"
+                            android:layout_height="50dp"
+                            android:layout_weight="1"
+                            android:text="Buscar ID"
+                            android:textColor="@color/white"
+                            android:textStyle="bold"
+                            android:backgroundTint="@color/azul_accion"
+                            app:cornerRadius="12dp" />
+
+                        <Space
+                            android:layout_width="10dp"
+                            android:layout_height="wrap_content" />
+
+                        <Button
+                            android:id="@+id/btnElegirListaPuntos"
+                            android:layout_width="0dp"
+                            android:layout_height="50dp"
+                            android:layout_weight="1"
+                            android:text="Elegir de Lista"
+                            android:textColor="@color/white"
+                            android:textStyle="bold"
+                            android:backgroundTint="@color/verde_primario"
+                            app:cornerRadius="12dp" />
+                    </LinearLayout>
+
+                    <!-- Campos Editables -->
+                    <EditText
+                        android:id="@+id/txtNombreEditarPunto"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Nombre del Punto de Reciclaje"
+                        android:inputType="textCapWords"
+                        android:background="@color/white"
+                        android:elevation="2dp"
+                        android:textColor="@color/black"
+                        android:textColorHint="#666666"
+                        android:layout_marginBottom="14dp"
+                        android:padding="14dp" />
+
+                    <EditText
+                        android:id="@+id/txtDireccionEditarPunto"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Dirección"
+                        android:inputType="textPostalAddress"
+                        android:background="@color/white"
+                        android:elevation="2dp"
+                        android:textColor="@color/black"
+                        android:textColorHint="#666666"
+                        android:layout_marginBottom="14dp"
+                        android:padding="14dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Sector (Guayaquil):"
+                        android:textColor="@color/black"
+                        android:textStyle="bold"
+                        android:paddingStart="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:textSize="14sp" />
+
+                    <Spinner
+                        android:id="@+id/spnSectorEditarPunto"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/white"
+                        android:elevation="2dp"
+                        android:layout_marginBottom="14dp"
+                        android:padding="14dp"
+                        android:entries="@array/lista_sectores" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Material principal aceptado:"
+                        android:textColor="@color/black"
+                        android:textStyle="bold"
+                        android:paddingStart="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:textSize="14sp" />
+
+                    <Spinner
+                        android:id="@+id/spnMaterialEditarPunto"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/white"
+                        android:elevation="2dp"
+                        android:layout_marginBottom="14dp"
+                        android:padding="14dp"
+                        android:entries="@array/lista_materiales" />
+
+                    <EditText
+                        android:id="@+id/txtHorarioEditarPunto"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Horario de atención (ej. 08:00 - 18:00)"
+                        android:inputType="text"
+                        android:background="@color/white"
+                        android:elevation="2dp"
+                        android:textColor="@color/black"
+                        android:textColorHint="#666666"
+                        android:layout_marginBottom="10dp"
+                        android:padding="14dp" />
+
+                    <CheckBox
+                        android:id="@+id/chkPuntoActivoEditar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Punto de reciclaje activo"
+                        android:checked="true"
+                        android:textColor="@color/black"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="16dp" />
+
+                    <!-- Fila Gestión: Actualizar y Eliminar -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="10dp">
+
+                        <Button
+                            android:id="@+id/btnActualizarPunto"
+                            android:layout_width="0dp"
+                            android:layout_height="52dp"
+                            android:layout_weight="1"
+                            android:text="Actualizar"
+                            android:textColor="@color/white"
+                            android:textStyle="bold"
+                            android:backgroundTint="@color/naranja_editar"
+                            app:cornerRadius="12dp" />
+
+                        <Space
+                            android:layout_width="10dp"
+                            android:layout_height="wrap_content" />
+
+                        <Button
+                            android:id="@+id/btnEliminarPunto"
+                            android:layout_width="0dp"
+                            android:layout_height="52dp"
+                            android:layout_weight="1"
+                            android:text="Eliminar"
+                            android:textColor="@color/white"
+                            android:textStyle="bold"
+                            android:backgroundTint="@color/rojo_eliminar"
+                            app:cornerRadius="12dp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnLimpiarBuscarPunto"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Limpiar"
+                            android:textColor="@color/white"
+                            android:textStyle="bold"
+                            android:backgroundTint="@color/gris_neutro"
+                            app:cornerRadius="12dp" />
+
+                        <Space
+                            android:layout_width="10dp"
+                            android:layout_height="wrap_content" />
+
+                        <Button
+                            android:id="@+id/btnRegresarBuscarPunto"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Regresar"
+                            android:textColor="@color/white"
+                            android:textStyle="bold"
+                            android:backgroundTint="@color/azul_accion"
+                            app:cornerRadius="12dp" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true"
+    android:background="@drawable/reciclaje02">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbarRecolecciones"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/verde_primario"
+        app:title="Recolecciones de Reciclaje"
+        app:titleTextColor="@color/white"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="Recicla-Ecu"
+                android:textColor="@color/verde_oscuro"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <!-- Tarjeta 1: Formulario Exclusivo de Registro -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@color/verde_tarjeta"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="8dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Registrar Nueva Recolección"
+                        android:textSize="19sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/texto_oscuro"
+                        android:layout_gravity="center"
+                        android:layout_marginBottom="16dp" />
+
+                    <EditText
+                        android:id="@+id/txtUsuarioRecoleccion"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Usuario que recicla"
+                        android:inputType="text"
+                        android:background="@color/white"
+                        android:elevation="2dp"
+                        android:textColor="@color/black"
+                        android:textColorHint="#666666"
+                        android:layout_marginBottom="14dp"
+                        android:padding="14dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Punto de Reciclaje (desde SQLite):"
+                        android:textColor="@color/black"
+                        android:textStyle="bold"
+                        android:paddingStart="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:textSize="14sp" />
+
+                    <Spinner
+                        android:id="@+id/spnPuntoRecoleccion"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/white"
+                        android:elevation="2dp"
+                        android:layout_marginBottom="14dp"
+                        android:padding="14dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Material Reciclado:"
+                        android:textColor="@color/black"
+                        android:textStyle="bold"
+                        android:paddingStart="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:textSize="14sp" />
+
+                    <Spinner
+                        android:id="@+id/spnMaterialRecoleccion"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/white"
+                        android:elevation="2dp"
+                        android:layout_marginBottom="14dp"
+                        android:padding="14dp"
+                        android:entries="@array/lista_materiales" />
+
+                    <EditText
+                        android:id="@+id/txtPesoKg"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Peso reciclado (kg)"
+                        android:inputType="numberDecimal"
+                        android:background="@color/white"
+                        android:elevation="2dp"
+                        android:textColor="@color/black"
+                        android:textColorHint="#666666"
+                        android:layout_marginBottom="14dp"
+                        android:padding="14dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Estado del Material:"
+                        android:textColor="@color/black"
+                        android:textStyle="bold"
+                        android:paddingStart="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:textSize="14sp" />
+
+                    <RadioGroup
+                        android:id="@+id/rgEstadoMaterial"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/white"
+                        android:elevation="2dp"
+                        android:padding="10dp"
+                        android:layout_marginBottom="14dp"
+                        android:orientation="vertical">
+
+                        <RadioButton
+                            android:id="@+id/rbLimpio"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Limpio y seco"
+                            android:checked="true" />
+
+                        <RadioButton
+                            android:id="@+id/rbSeparado"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Separado" />
+
+                        <RadioButton
+                            android:id="@+id/rbMixto"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Mixto" />
+                    </RadioGroup>
+
+                    <EditText
+                        android:id="@+id/txtFechaRecoleccion"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Fecha de Recolección"
+                        android:background="@color/white"
+                        android:elevation="2dp"
+                        android:textColor="@color/black"
+                        android:textColorHint="#666666"
+                        android:padding="14dp"
+                        android:layout_marginBottom="12dp"
+                        android:focusable="false"
+                        android:clickable="true"
+                        android:drawableEnd="@android:drawable/ic_menu_today" />
+
+                    <TextView
+                        android:id="@+id/tvEcoPuntos"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/verde_suave"
+                        android:padding="12dp"
+                        android:gravity="center"
+                        android:text="Eco-Puntos estimados: 0 pts (1 kg = 10 pts)"
+                        android:textColor="@color/verde_oscuro"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="16dp" />
+
+                    <Button
+                        android:id="@+id/btnGuardarRecoleccion"
+                        android:layout_width="match_parent"
+                        android:layout_height="54dp"
+                        android:text="Registrar Recolección"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:backgroundTint="@color/verde_primario"
+                        app:cornerRadius="12dp"
+                        android:layout_marginBottom="10dp" />
+
+                    <Button
+                        android:id="@+id/btnIrBuscarRecoleccion"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:text="Buscar / Actualizar / Eliminar"
+                        android:textColor="@color/white"
+                        android:textStyle="bold"
+                        android:backgroundTint="@color/azul_accion"
+                        app:cornerRadius="12dp"
+                        android:layout_marginBottom="10dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnLimpiarRecoleccion"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Limpiar"
+                            android:textColor="@color/white"
+                            android:textStyle="bold"
+                            android:backgroundTint="@color/gris_neutro"
+                            app:cornerRadius="12dp" />
+
+                        <Space
+                            android:layout_width="10dp"
+                            android:layout_height="wrap_content" />
+
+                        <Button
+                            android:id="@+id/btnRegresarRecoleccion"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Regresar"
+                            android:textColor="@color/white"
+                            android:textStyle="bold"
+                            android:backgroundTint="@color/azul_accion"
+                            app:cornerRadius="12dp" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Tarjeta 2: Ver Todas las Recolecciones visible directamente en pantalla -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                app:cardBackgroundColor="@color/verde_suave"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="6dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Todas las Recolecciones Registradas"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/verde_oscuro"
+                        android:gravity="center" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="12dp"
+                        android:text="Toque una recolección para buscarla, actualizarla o eliminarla"
+                        android:textSize="12sp"
+                        android:textColor="#444444"
+                        android:gravity="center" />
+
+                    <TextView
+                        android:id="@+id/tvSinRecolecciones"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="12dp"
+                        android:gravity="center"
+                        android:text="Aún no existen recolecciones registradas."
+                        android:textColor="#555555"
+                        android:textSize="14sp"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:id="@+id/layoutListaRecolecciones"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Recicla-Ecu</string>
+
+    <string-array name="lista_nacionalidades">
+        <item>Seleccione una nacionalidad...</item>
+        <item>Ecuatoriana</item>
+        <item>Colombiana</item>
+        <item>Peruana</item>
+        <item>Mexicana</item>
+        <item>Otra</item>
+    </string-array>
+
+    <string-array name="lista_genero">
+        <item>Seleccione un genero...</item>
+        <item>Masculino</item>
+        <item>Femenino</item>
+        <item>Otro</item>
+    </string-array>
+
+    <string-array name="lista_roles">
+        <item>Seleccione un rol...</item>
+        <item>Usuario</item>
+        <item>Administrador</item>
+    </string-array>
+
+    <string-array name="lista_sectores">
+        <item>Seleccione un sector...</item>
+        <item>Centro</item>
+        <item>Norte (Samanes / Alborada / Sauces)</item>
+        <item>Urdesa / Kennedy</item>
+        <item>Los Ceibos</item>
+        <item>Vía a la Costa</item>
+        <item>Vía a Daule / Bastión Popular</item>
+        <item>Sur (Centenario / Las Acacias)</item>
+        <item>Guasmo</item>
+        <item>Suburbio</item>
+        <item>Isla Trinitaria</item>
+        <item>Pascuales</item>
+        <item>Mapasingue</item>
+    </string-array>
+
+    <string-array name="lista_materiales">
+        <item>Seleccione tipo de material...</item>
+        <item>Plástico (PET)</item>
+        <item>Papel y Cartón</item>
+        <item>Vidrio</item>
+        <item>Metales / Latas</item>
+        <item>Electrónicos</item>
+        <item>Orgánico</item>
+    </string-array>
+</resources>
