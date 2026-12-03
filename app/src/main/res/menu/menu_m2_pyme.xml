@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/m2_nav_inicio"
+        android:icon="@android:drawable/ic_menu_myplaces"
+        android:title="Inicio" />
+    <item
+        android:id="@+id/m2_nav_cotizador"
+        android:icon="@android:drawable/ic_menu_compass"
+        android:title="Cotizador" />
+    <item
+        android:id="@+id/m2_nav_ordenes"
+        android:icon="@android:drawable/ic_menu_agenda"
+        android:title="Órdenes" />
+    <item
+        android:id="@+id/m2_nav_info"
+        android:icon="@android:drawable/ic_menu_info_details"
+        android:title="Info" />
+    <item
+        android:id="@+id/m2_nav_docs"
+        android:icon="@android:drawable/ic_menu_recent_history"
+        android:title="Cert./Liq." />
+</menu>

@@ -156,6 +156,17 @@
                         app:cornerRadius="12dp" />
 
                     <Button
+                        android:id="@+id/btnModuloPyme"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="10dp"
+                        android:backgroundTint="@color/verde_oscuro"
+                        android:text="Módulo PYME (Cotizador / Retiros / Cert.)"
+                        android:textColor="@color/white"
+                        android:textStyle="bold"
+                        app:cornerRadius="12dp" />
+
+                    <Button
                         android:id="@+id/btnIrAcercaDe"
                         android:layout_width="match_parent"
                         android:layout_height="50dp"
