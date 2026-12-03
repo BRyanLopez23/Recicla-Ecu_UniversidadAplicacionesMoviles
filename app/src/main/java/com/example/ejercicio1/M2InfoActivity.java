@@ -20,8 +20,6 @@ import androidx.core.content.ContextCompat;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -41,7 +39,11 @@ public class M2InfoActivity extends AppCompatActivity {
     private M2PymeBD bd;
     private String usuarioActivo;
 
-    private final String[] periodos = {"Todo el historial", "Noviembre 2026 (11/2026)", "Diciembre 2026 (12/2026)"};
+    private final String[] periodos = {
+            "Todo el historial",
+            "Este mes (" + M2PymeBD.mesAnioActual() + ")",
+            "Mes anterior (" + M2PymeBD.mesAnioAnterior() + ")"
+    };
     private final String[] estados = {"Todas", "Pendiente", "En curso", "Pausada", "Completada", "Cancelada"};
 
     @Override
@@ -105,8 +107,8 @@ public class M2InfoActivity extends AppCompatActivity {
 
     private String obtenerFiltroMesAnio() {
         int pos = spnPeriodo.getSelectedItemPosition();
-        if (pos == 1) return "11/2026";
-        if (pos == 2) return new SimpleDateFormat("MM/yyyy", Locale.getDefault()).format(new Date());
+        if (pos == 1) return M2PymeBD.mesAnioActual();
+        if (pos == 2) return M2PymeBD.mesAnioAnterior();
         return "";
     }
 

@@ -9,6 +9,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -269,6 +270,16 @@ public class M2PymeBD extends SQLiteOpenHelper {
         return new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(new Date());
     }
 
+    public static String mesAnioActual() {
+        return new SimpleDateFormat("MM/yyyy", Locale.getDefault()).format(new Date());
+    }
+
+    public static String mesAnioAnterior() {
+        Calendar cal = Calendar.getInstance();
+        cal.add(Calendar.MONTH, -1);
+        return new SimpleDateFormat("MM/yyyy", Locale.getDefault()).format(cal.getTime());
+    }
+
     /**
      * Inicializa el perfil verificado de PYME y datos demostrativos realistas la primera vez
      * que el usuario ingresa al Módulo 2.
@@ -281,6 +292,12 @@ public class M2PymeBD extends SQLiteOpenHelper {
         if (c != null) c.close();
 
         if (!existe) {
+            String mesAnterior = mesAnioAnterior();
+            String fechaMesAnterior = "18/" + mesAnterior;
+            String fechaMesAnteriorCreacion = "15/" + mesAnterior;
+            String fechaMesAnteriorPago = "19/" + mesAnterior;
+            String fechaHoy = fechaActual();
+
             ContentValues perfil = new ContentValues();
             perfil.put("usuario", usuario);
             perfil.put("razon_social", "EcoIndustrias Guayas S.A.");
@@ -292,7 +309,7 @@ public class M2PymeBD extends SQLiteOpenHelper {
             perfil.put("estado_cuenta", "Verificada");
             db.insert(TABLA_PERFIL, null, perfil);
 
-            // Orden 1: Completada (Única) -> con Certificado y Liquidación Pagada
+            // Orden 1: Completada (Única - mes anterior) -> con Certificado y Liquidación Pagada
             ContentValues o1 = new ContentValues();
             o1.put("usuario", usuario);
             o1.putNull("id_cotizacion");
@@ -303,20 +320,20 @@ public class M2PymeBD extends SQLiteOpenHelper {
             o1.put("valor_estimado", 39.00);
             o1.put("direccion", "Km 12.5 Vía a la Costa, Bodega 4");
             o1.put("sector", "Vía a la Costa");
-            o1.put("fecha_retiro", "18/11/2026");
+            o1.put("fecha_retiro", fechaMesAnterior);
             o1.put("horario", "08:00 - 12:00");
             o1.put("estado", "Completada");
-            o1.put("fecha_creacion", "15/11/2026");
+            o1.put("fecha_creacion", fechaMesAnteriorCreacion);
             long idO1 = db.insert(TABLA_ORDENES, null, o1);
 
             if (idO1 > 0) {
                 crearCertificadoInterno(db, (int) idO1, usuario, "EcoIndustrias Guayas S.A.",
-                        "0992847561001", o1.getAsString("materiales_detalle"), 180.0, "18/11/2026");
+                        "0992847561001", o1.getAsString("materiales_detalle"), 180.0, fechaMesAnterior);
                 crearLiquidacionInterna(db, (int) idO1, usuario, o1.getAsString("materiales_detalle"),
-                        180.0, 39.00, "Pagada", "18/11/2026", "19/11/2026");
+                        180.0, 39.00, "Pagada", fechaMesAnterior, fechaMesAnteriorPago);
             }
 
-            // Orden 2: Completada (Recurrente Quincenal) -> con Certificado y Liquidación Pendiente
+            // Orden 2: Completada (Recurrente Quincenal - mes actual) -> con Certificado y Liquidación Pendiente
             ContentValues o2 = new ContentValues();
             o2.put("usuario", usuario);
             o2.putNull("id_cotizacion");
@@ -327,17 +344,17 @@ public class M2PymeBD extends SQLiteOpenHelper {
             o2.put("valor_estimado", 53.50);
             o2.put("direccion", "Av. Juan Tanca Marengo Km 4.5");
             o2.put("sector", "Norte (Samanes / Alborada / Sauces)");
-            o2.put("fecha_retiro", "28/11/2026");
+            o2.put("fecha_retiro", fechaHoy);
             o2.put("horario", "14:00 - 17:00");
             o2.put("estado", "Completada");
-            o2.put("fecha_creacion", "25/11/2026");
+            o2.put("fecha_creacion", fechaHoy);
             long idO2 = db.insert(TABLA_ORDENES, null, o2);
 
             if (idO2 > 0) {
                 crearCertificadoInterno(db, (int) idO2, usuario, "EcoIndustrias Guayas S.A.",
-                        "0992847561001", o2.getAsString("materiales_detalle"), 110.0, "28/11/2026");
+                        "0992847561001", o2.getAsString("materiales_detalle"), 110.0, fechaHoy);
                 crearLiquidacionInterna(db, (int) idO2, usuario, o2.getAsString("materiales_detalle"),
-                        110.0, 53.50, "Pendiente", "28/11/2026", "");
+                        110.0, 53.50, "Pendiente", fechaHoy, "");
             }
 
             // Orden 3: Recurrente Activa (Pendiente) para probar Pausar / Editar / Confirmar Retiro
@@ -351,10 +368,10 @@ public class M2PymeBD extends SQLiteOpenHelper {
             o3.put("valor_estimado", 55.75);
             o3.put("direccion", "Km 12.5 Vía a la Costa, Parque Industrial");
             o3.put("sector", "Vía a la Costa");
-            o3.put("fecha_retiro", fechaActual());
+            o3.put("fecha_retiro", fechaHoy);
             o3.put("horario", "09:00 - 12:00");
             o3.put("estado", "Pendiente");
-            o3.put("fecha_creacion", fechaActual());
+            o3.put("fecha_creacion", fechaHoy);
             db.insert(TABLA_ORDENES, null, o3);
         }
         db.close();
@@ -695,6 +712,7 @@ public class M2PymeBD extends SQLiteOpenHelper {
                 continue;
             }
             String[] partes = o.materialesDetalle.split("\\|");
+            boolean algunoParseado = false;
             for (String p : partes) {
                 String limpio = p.trim();
                 int idxDosPuntos = limpio.indexOf(':');
@@ -706,12 +724,14 @@ public class M2PymeBD extends SQLiteOpenHelper {
                         double kg = Double.parseDouble(numStr);
                         Double previo = mapa.get(mat);
                         mapa.put(mat, (previo == null ? 0.0 : previo) + kg);
+                        algunoParseado = true;
                     } catch (NumberFormatException ignored) {
                     }
-                } else {
-                    Double previo = mapa.get("Materiales Mixtos");
-                    mapa.put("Materiales Mixtos", (previo == null ? 0.0 : previo) + o.totalKg);
                 }
+            }
+            if (!algunoParseado) {
+                Double previo = mapa.get("Materiales Mixtos");
+                mapa.put("Materiales Mixtos", (previo == null ? 0.0 : previo) + o.totalKg);
             }
         }
         return mapa;

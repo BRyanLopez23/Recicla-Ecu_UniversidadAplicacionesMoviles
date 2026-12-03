@@ -12,6 +12,7 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
+import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -43,6 +44,7 @@ public class M2OrdenesActivity extends AppCompatActivity {
     private EditText txtMateriales, txtKilos, txtValor, txtDireccion, txtFecha;
     private TextView txtTituloForm, txtModo, txtTituloLista;
     private Button btnGuardar;
+    private ScrollView scrollView;
     private BottomNavigationView bottomNav;
 
     private M2PymeBD bd;
@@ -89,6 +91,7 @@ public class M2OrdenesActivity extends AppCompatActivity {
         contenedorLista = findViewById(R.id.m2OrdContenedorLista);
         btnGuardar = findViewById(R.id.m2OrdBtnGuardar);
         Button btnLimpiar = findViewById(R.id.m2OrdBtnLimpiar);
+        scrollView = findViewById(R.id.m2OrdScroll);
         bottomNav = findViewById(R.id.m2BottomNav);
 
         ArrayAdapter<String> adFrec = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, frecuencias);
@@ -239,6 +242,9 @@ public class M2OrdenesActivity extends AppCompatActivity {
         seleccionarEnSpinner(spnSector, o.sector);
         txtFecha.setText(o.fechaRetiro);
         seleccionarEnSpinner(spnHorario, o.horario);
+        if (scrollView != null) {
+            scrollView.smoothScrollTo(0, 0);
+        }
         Toast.makeText(this, "Orden #" + o.id + " cargada para editar", Toast.LENGTH_SHORT).show();
     }
 

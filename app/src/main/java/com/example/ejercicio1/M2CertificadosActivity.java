@@ -242,8 +242,15 @@ public class M2CertificadosActivity extends AppCompatActivity {
             y += 24;
             String[] lineas = cert.materialesDetalle.split("\\|");
             for (String l : lineas) {
-                canvas.drawText("• " + l.trim(), 55, y, texto);
-                y += 22;
+                String limpia = "• " + l.trim();
+                int inicio = 0;
+                int maxChars = 62;
+                while (inicio < limpia.length() && y < 680) {
+                    int fin = Math.min(inicio + maxChars, limpia.length());
+                    canvas.drawText(limpia.substring(inicio, fin), 55, y, texto);
+                    y += 20;
+                    inicio = fin;
+                }
             }
             y += 22;
             canvas.drawText(String.format(Locale.US, "PESO TOTAL CERTIFICADO: %.1f kg", cert.totalKg), 45, y, negrita);
