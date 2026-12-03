@@ -145,6 +145,17 @@
                         app:cornerRadius="12dp" />
 
                     <Button
+                        android:id="@+id/btnModuloUsuarioGeneral"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="10dp"
+                        android:backgroundTint="@color/m1_verde_primario"
+                        android:text="Usuario General (Cotizador / Wallet)"
+                        android:textColor="@color/white"
+                        android:textStyle="bold"
+                        app:cornerRadius="12dp" />
+
+                    <Button
                         android:id="@+id/btnIrAcercaDe"
                         android:layout_width="match_parent"
                         android:layout_height="50dp"

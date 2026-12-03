@@ -49,4 +49,15 @@
         <item>Electrónicos</item>
         <item>Orgánico</item>
     </string-array>
+
+    <!-- Strings del Modulo 1 (Usuario General) -->
+    <string name="m1_menu_inicio">Inicio</string>
+    <string name="m1_menu_cotizador">Cotizador</string>
+    <string name="m1_menu_ordenes">Ordenes</string>
+    <string name="m1_menu_info">Info</string>
+    <string name="m1_menu_wallet">Wallet</string>
+    <string name="m1_titulo_cotizador">Cotizador de Reciclaje</string>
+    <string name="m1_titulo_ordenes">Generar y Consultar Ordenes</string>
+    <string name="m1_titulo_info">Informacion y Mis Ordenes</string>
+    <string name="m1_titulo_wallet">Mi Wallet y Puntos</string>
 </resources>

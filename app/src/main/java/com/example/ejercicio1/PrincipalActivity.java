@@ -24,7 +24,7 @@ public class PrincipalActivity extends AppCompatActivity {
 
     TextView tvDatosSesion, tvResumenBD;
     Button btnModuloGestionUsuarios, btnModuloPuntos, btnModuloRecolecciones,
-            btnIrAcercaDe, btnBorrarDatosPref;
+            btnModuloUsuarioGeneral, btnIrAcercaDe, btnBorrarDatosPref;
 
     DatabaseHelper dbHelper;
     SharedPreferences preferences;
@@ -45,6 +45,7 @@ public class PrincipalActivity extends AppCompatActivity {
         btnModuloGestionUsuarios = findViewById(R.id.btnModuloGestionUsuarios);
         btnModuloPuntos = findViewById(R.id.btnModuloPuntos);
         btnModuloRecolecciones = findViewById(R.id.btnModuloRecolecciones);
+        btnModuloUsuarioGeneral = findViewById(R.id.btnModuloUsuarioGeneral);
         btnIrAcercaDe = findViewById(R.id.btnIrAcercaDe);
         btnBorrarDatosPref = findViewById(R.id.btnBorrarDatosPref);
 
@@ -88,6 +89,13 @@ public class PrincipalActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 startActivity(new Intent(PrincipalActivity.this, RecoleccionesActivity.class));
+            }
+        });
+
+        btnModuloUsuarioGeneral.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(PrincipalActivity.this, M1HubActivity.class));
             }
         });
 
@@ -157,6 +165,9 @@ public class PrincipalActivity extends AppCompatActivity {
             return true;
         } else if (id == R.id.menu_recolecciones) {
             startActivity(new Intent(PrincipalActivity.this, RecoleccionesActivity.class));
+            return true;
+        } else if (id == R.id.menu_usuario_general) {
+            startActivity(new Intent(PrincipalActivity.this, M1HubActivity.class));
             return true;
         } else if (id == R.id.menu_acerca_de) {
             startActivity(new Intent(PrincipalActivity.this, AcercaDe.class));

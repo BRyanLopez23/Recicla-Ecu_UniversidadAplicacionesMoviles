@@ -23,6 +23,11 @@
         app:showAsAction="never" />
 
     <item
+        android:id="@+id/menu_usuario_general"
+        android:title="Usuario General (Cotizador / Wallet)"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/menu_acerca_de"
         android:title="Acerca de"
         app:showAsAction="never" />

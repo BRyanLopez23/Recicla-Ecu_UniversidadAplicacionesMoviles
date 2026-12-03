@@ -12,4 +12,13 @@
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:backgroundDimEnabled">true</item>
     </style>
+
+    <!-- Tema pastel del Modulo 1 sin tocar el tema principal de Recicla-Ecu -->
+    <style name="Theme.Ejercicio1.M1" parent="Theme.Ejercicio1">
+        <item name="colorPrimary">@color/m1_verde_primario</item>
+        <item name="colorPrimaryDark">@color/m1_verde_oscuro</item>
+        <item name="android:windowBackground">@color/m1_fondo_app</item>
+        <item name="android:statusBarColor">@color/m1_fondo_app</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
 </resources>

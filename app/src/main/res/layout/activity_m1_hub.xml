@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/m1_fondo_app"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".M1HubActivity">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:id="@+id/m1TxtSaludo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Hola, Usuario"
+                android:textColor="@color/m1_verde_oscuro"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:layout_marginBottom="14dp"
+                android:text="Modulo 1 - Usuario General"
+                android:textColor="@color/m1_texto_gris"
+                android:textSize="14sp" />
+
+            <!-- Tarjeta pastel plana con el resumen de billetera y actividad -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/m1_superficie_pastel"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/m1_borde_suave"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Resumen de tu cuenta"
+                        android:textColor="@color/m1_texto_gris"
+                        android:textSize="13sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/m1TxtSaldo"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="$0.00"
+                                android:textColor="@color/m1_verde_oscuro"
+                                android:textSize="26sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Saldo Wallet"
+                                android:textColor="@color/m1_texto_gris"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/m1TxtPuntos"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0 pts"
+                                android:textColor="@color/m1_verde_primario"
+                                android:textSize="26sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Puntos acumulados"
+                                android:textColor="@color/m1_texto_gris"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/m1TxtContadores"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="Cotizaciones: 0 | Ordenes registradas: 0"
+                        android:textColor="@color/m1_texto_oscuro"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="14dp"
+                android:background="@color/m1_borde_suave" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="Accesos rapidos"
+                android:textColor="@color/m1_verde_oscuro"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/m1BtnCotizador"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/m1_verde_primario"
+                android:minHeight="50dp"
+                android:onClick="abrirCotizador"
+                android:text="1. Cotizador de Materiales"
+                android:textColor="@color/white" />
+
+            <Button
+                android:id="@+id/m1BtnOrdenes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="@color/m1_verde_primario"
+                android:minHeight="50dp"
+                android:onClick="abrirOrdenes"
+                android:text="2. Generar y Consultar Ordenes"
+                android:textColor="@color/white" />
+
+            <Button
+                android:id="@+id/m1BtnInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="@color/m1_verde_claro"
+                android:minHeight="50dp"
+                android:onClick="abrirInfo"
+                android:text="3. Informacion y Mis Ordenes"
+                android:textColor="@color/m1_verde_oscuro" />
+
+            <Button
+                android:id="@+id/m1BtnWallet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="@color/m1_acento_amarillo"
+                android:minHeight="50dp"
+                android:onClick="abrirWallet"
+                android:text="4. Mi Wallet y Puntos"
+                android:textColor="@color/m1_texto_oscuro" />
+
+            <Button
+                android:id="@+id/m1BtnVolverPanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="@color/m1_rojo_pastel_fondo"
+                android:minHeight="48dp"
+                android:onClick="volverPanel"
+                android:text="Salir del modulo"
+                android:textColor="@color/m1_rojo_alerta" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/m1BottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/menu_m1_principal" />
+
+</LinearLayout>

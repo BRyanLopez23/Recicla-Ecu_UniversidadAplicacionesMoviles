@@ -11,4 +11,17 @@
     <color name="rojo_eliminar">#D32F2F</color>
     <color name="gris_neutro">#607D8B</color>
     <color name="texto_oscuro">#1B262C</color>
+
+    <!-- Colores del Modulo 1 (Usuario General) -->
+    <color name="m1_fondo_app">#F4F9F5</color>
+    <color name="m1_superficie_pastel">#E6F2EA</color>
+    <color name="m1_borde_suave">#C8DFD0</color>
+    <color name="m1_verde_primario">#5A9A78</color>
+    <color name="m1_verde_oscuro">#2B543F</color>
+    <color name="m1_verde_claro">#D8ECE0</color>
+    <color name="m1_acento_amarillo">#E9C98B</color>
+    <color name="m1_rojo_pastel_fondo">#F4D6D6</color>
+    <color name="m1_rojo_alerta">#8A3333</color>
+    <color name="m1_texto_oscuro">#26332C</color>
+    <color name="m1_texto_gris">#5E7066</color>
 </resources>

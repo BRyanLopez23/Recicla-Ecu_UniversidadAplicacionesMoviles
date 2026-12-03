@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -56,6 +58,31 @@
             android:name=".AcercaDe"
             android:exported="false"
             android:theme="@style/Theme.Ejercicio1.Modal" />
+        <activity
+            android:name=".M1HubActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Ejercicio1.M1"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".M1CotizadorActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Ejercicio1.M1"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".M1OrdenesActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Ejercicio1.M1"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".M1InfoActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Ejercicio1.M1"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".M1WalletActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Ejercicio1.M1"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
