@@ -23,7 +23,7 @@ import java.util.Map;
 public class M2PymeBD extends SQLiteOpenHelper {
 
     public static final String DB_NAME = "m2_pyme_reciclaecu.db";
-    public static final int DB_VERSION = 1;
+    public static final int DB_VERSION = 4;
 
     public static final String TABLA_PERFIL = "m2_perfil_pyme";
     public static final String TABLA_PRECIOS = "m2_precios_materiales";
@@ -102,6 +102,9 @@ public class M2PymeBD extends SQLiteOpenHelper {
         public String horario;
         public String estado;         // "Pendiente" | "En curso" | "Pausada" | "Completada" | "Cancelada"
         public String fechaCreacion;
+        public String recolectorAsignado;
+        public String puntoRetiro;
+        public String fechaConfirmacion;
     }
 
     public static class CertificadoPyme {
@@ -182,6 +185,7 @@ public class M2PymeBD extends SQLiteOpenHelper {
                 "id_orden INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "usuario TEXT NOT NULL, " +
                 "id_cotizacion INTEGER, " +
+                "id_punto_retiro INTEGER, " +
                 "tipo_orden TEXT NOT NULL, " +
                 "frecuencia TEXT NOT NULL, " +
                 "materiales_detalle TEXT NOT NULL, " +
@@ -193,6 +197,9 @@ public class M2PymeBD extends SQLiteOpenHelper {
                 "horario TEXT NOT NULL, " +
                 "estado TEXT NOT NULL DEFAULT 'Pendiente', " +
                 "fecha_creacion TEXT NOT NULL, " +
+                "recolector_asignado TEXT, " +
+                "punto_retiro TEXT, " +
+                "fecha_confirmacion TEXT, " +
                 "FOREIGN KEY(id_cotizacion) REFERENCES " + TABLA_COTIZACION + "(id_cotizacion) ON DELETE SET NULL)");
 
         db.execSQL("CREATE TABLE IF NOT EXISTS " + TABLA_CERTIFICADOS + " (" +
@@ -228,6 +235,23 @@ public class M2PymeBD extends SQLiteOpenHelper {
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         // Conserva datos si no hay cambios destructivos en versión 1
+        if (oldVersion < 2) {
+            db.execSQL("ALTER TABLE " + TABLA_ORDENES +
+                    " ADD COLUMN recolector_asignado TEXT");
+        }
+
+        if (oldVersion < 3) {
+            db.execSQL("ALTER TABLE " + TABLA_ORDENES +
+                    " ADD COLUMN punto_retiro TEXT");
+
+            db.execSQL("ALTER TABLE " + TABLA_ORDENES +
+                    " ADD COLUMN fecha_confirmacion TEXT");
+        }
+
+        if (oldVersion < 4) {
+            db.execSQL("ALTER TABLE " + TABLA_ORDENES +
+                    " ADD COLUMN punto_retiro_id INTEGER");
+        }
     }
 
     private void insertarPreciosBase(SQLiteDatabase db) {
@@ -616,10 +640,106 @@ public class M2PymeBD extends SQLiteOpenHelper {
         return filas;
     }
 
+    public int cambiarEstadoOrdenRecolector(
+            int idOrden, String recolector, String nuevoEstado) {
+
+        if (!nuevoEstado.equals("En curso") &&
+                !nuevoEstado.equals("En proceso de recolección")) {
+            return 0;
+        }
+
+        SQLiteDatabase db = getWritableDatabase();
+
+        ContentValues cv = new ContentValues();
+        cv.put("estado", nuevoEstado);
+
+        int filas = db.update(
+                TABLA_ORDENES,
+                cv,
+                "id_orden = ? AND recolector_asignado = ? " +
+                        "AND estado IN ('En curso', 'En proceso de recolección')",
+                new String[]{
+                        String.valueOf(idOrden),
+                        recolector
+                }
+        );
+
+        db.close();
+        return filas;
+    }
+
     /**
      * Marca una orden como Completada (flujo que en producción confirma el Módulo Recolectores)
      * y genera automáticamente el Certificado de Reciclaje y la Liquidación de pago.
      */
+
+    public boolean confirmarRetiro(
+            int idOrden, String recolector,int idPunto, String puntoRetiro) {
+
+        if (puntoRetiro == null || puntoRetiro.trim().isEmpty()) {
+            return false;
+        }
+
+        OrdenPyme orden = obtenerOrdenPorId(idOrden);
+
+        if (orden == null) {
+            return false;
+        }
+
+        PerfilPyme perfil = obtenerPerfil(orden.usuario);
+
+        if (perfil == null) {
+            return false;
+        }
+
+        SQLiteDatabase db = getWritableDatabase();
+
+        db.beginTransaction();
+
+        try {
+            String hoy = fechaActual();
+
+            ContentValues cv = new ContentValues();
+            cv.put("estado", "Completada");
+            cv.put("id_punto_retiro", idPunto);
+            cv.put("punto_retiro", puntoRetiro.trim());
+            cv.put("fecha_confirmacion", hoy);
+
+            int filas = db.update(
+                    TABLA_ORDENES,
+                    cv,
+                    "id_orden = ? AND recolector_asignado = ? " +
+                            "AND estado IN ('En curso', 'En proceso de recolección')",
+                    new String[]{
+                            String.valueOf(idOrden),
+                            recolector
+                    }
+            );
+
+            if (filas != 1) {
+                return false;
+            }
+
+            crearCertificadoInterno(
+                    db, idOrden, orden.usuario,
+                    perfil.razonSocial, perfil.ruc,
+                    orden.materialesDetalle, orden.totalKg, hoy
+            );
+
+            crearLiquidacionInterna(
+                    db, idOrden, orden.usuario,
+                    orden.materialesDetalle, orden.totalKg,
+                    orden.valorEstimado, "Pendiente", hoy, ""
+            );
+
+            db.setTransactionSuccessful();
+            return true;
+
+        } finally {
+            db.endTransaction();
+            db.close();
+        }
+    }
     public boolean completarOrdenYGenerarDocumentos(int idOrden) {
         OrdenPyme orden = obtenerOrdenPorId(idOrden);
         if (orden == null) return false;
@@ -661,6 +781,9 @@ public class M2PymeBD extends SQLiteOpenHelper {
         return o;
     }
 
+    /**
+     * Parte asignada para que funcione Ordenes activas de los recolectores
+     */
     public List<OrdenPyme> obtenerOrdenes(String usuario, String filtroEstado) {
         List<OrdenPyme> lista = new ArrayList<>();
         SQLiteDatabase db = getReadableDatabase();
@@ -682,6 +805,81 @@ public class M2PymeBD extends SQLiteOpenHelper {
         return lista;
     }
 
+    /**
+     * Parte asignada para que funcione Ordenes activas de los recolectores
+     */
+    public List<OrdenPyme> obtenerOrdenesDisponibles() {
+
+        List<OrdenPyme> lista = new ArrayList<>();
+
+        SQLiteDatabase db = getReadableDatabase();
+
+        Cursor c = db.rawQuery(
+                "SELECT * FROM " + TABLA_ORDENES +
+                        " WHERE estado = 'Pendiente' " +
+                        "AND recolector_asignado IS NULL " +
+                        "ORDER BY id_orden DESC",
+                null
+        );
+
+        if (c != null) {
+            while (c.moveToNext()) {
+                lista.add(cursorAOrden(c));
+            }
+            c.close();
+        }
+
+        db.close();
+
+        return lista;
+    }
+
+    public List<OrdenPyme> obtenerRetirosRecolector(String recolector) {
+
+        List<OrdenPyme> lista = new ArrayList<>();
+        SQLiteDatabase db = getReadableDatabase();
+
+        Cursor c = db.rawQuery(
+                "SELECT * FROM " + TABLA_ORDENES +
+                        " WHERE recolector_asignado = ?" +
+                        " AND estado IN ('En curso', 'En proceso de recolección')" +
+                        " ORDER BY fecha_retiro ASC",
+                new String[]{recolector}
+        );
+
+        try {
+            while (c.moveToNext()) {
+                lista.add(cursorAOrden(c));
+            }
+        } finally {
+            c.close();
+            db.close();
+        }
+
+        return lista;
+    }
+
+    public int asignarOrdenARecolector(int idOrden, String recolector) {
+
+        SQLiteDatabase db = getWritableDatabase();
+
+        ContentValues cv = new ContentValues();
+
+        cv.put("estado", "En curso");
+        cv.put("recolector_asignado", recolector);
+
+        int filas = db.update(
+                TABLA_ORDENES,
+                cv,
+                "id_orden = ? AND estado = 'Pendiente' " +
+                        "AND recolector_asignado IS NULL",
+                new String[]{String.valueOf(idOrden)}
+        );
+
+        db.close();
+
+        return filas;
+    }
     private OrdenPyme cursorAOrden(Cursor c) {
         OrdenPyme o = new OrdenPyme();
         o.id = c.getInt(c.getColumnIndexOrThrow("id_orden"));
@@ -699,6 +897,9 @@ public class M2PymeBD extends SQLiteOpenHelper {
         o.horario = c.getString(c.getColumnIndexOrThrow("horario"));
         o.estado = c.getString(c.getColumnIndexOrThrow("estado"));
         o.fechaCreacion = c.getString(c.getColumnIndexOrThrow("fecha_creacion"));
+        o.recolectorAsignado = c.getString(c.getColumnIndexOrThrow("recolector_asignado"));
+        o.puntoRetiro = c.getString(c.getColumnIndexOrThrow("punto_retiro"));
+        o.fechaConfirmacion = c.getString(c.getColumnIndexOrThrow("fecha_confirmacion"));
         return o;
     }
 

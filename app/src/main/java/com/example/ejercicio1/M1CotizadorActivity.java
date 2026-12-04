@@ -172,7 +172,7 @@ public class M1CotizadorActivity extends AppCompatActivity {
         mostrarModoManual(null);
 
         bottomNav = findViewById(R.id.m1BottomNav);
-        M1HubActivity.configurarBarraInferior(this, bottomNav, R.id.m1_nav_cotizador);
+        M1HubActivity.configurarBarraInferior(this, bottomNav, R.id.m1_nav_ordenes_activas);
 
         int idCotVer = getIntent().getIntExtra("ver_id_cotizacion", -1);
         if (idCotVer > 0) {

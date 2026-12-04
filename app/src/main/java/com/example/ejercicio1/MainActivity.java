@@ -26,6 +26,7 @@ public class MainActivity extends AppCompatActivity {
     public static final String PREFS_NAME = "datos_login";
     public static final String ROL_ADMIN = "Administrador";
     public static final String ROL_USUARIO = "Usuario";
+    public static final String ROL_RECOLECTOR = "Recolector";
 
     EditText txtUsuario, txtClave;
     CheckBox chkMantenerSesion;
@@ -49,6 +50,31 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    private void abrirPantallaPorRol(String rol) {
+
+        Intent intent;
+
+        if (ROL_ADMIN.equalsIgnoreCase(rol)
+                || ROL_USUARIO.equalsIgnoreCase(rol)) {
+
+            intent = new Intent(MainActivity.this, PrincipalActivity.class);
+
+        } else if (ROL_RECOLECTOR.equalsIgnoreCase(rol)) {
+
+            intent = new Intent(MainActivity.this, M3RecolectorActivity.class);
+
+        } else {
+
+            Toast.makeText(MainActivity.this,
+                    "Rol de usuario no reconocido",
+                    Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        startActivity(intent);
+        finish();
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -59,9 +85,15 @@ public class MainActivity extends AppCompatActivity {
                 String rolGuardado = preferences.getString("rol", ROL_USUARIO);
                 preferences.edit().putString("rol_actual", rolGuardado).apply();
             }
-            Intent intent = new Intent(MainActivity.this, PrincipalActivity.class);
+           /* Intent intent = new Intent(MainActivity.this, PrincipalActivity.class);
             startActivity(intent);
-            finish();
+            finish(); */
+            String rolGuardado = preferences.getString(
+                    "rol_actual",
+                    preferences.getString("rol", ROL_USUARIO)
+            );
+
+            abrirPantallaPorRol(rolGuardado);
             return;
         }
 
@@ -98,14 +130,20 @@ public class MainActivity extends AppCompatActivity {
 
                 boolean loginValidoBD = dbHelper.validarLogin(usuarioIngresado, claveIngresada);
                 boolean loginPorDefecto = usuarioIngresado.equals("Grupo02") && claveIngresada.equals("1357");
-
-                if (loginValidoBD || loginPorDefecto) {
+                boolean loginRecolector = usuarioIngresado.equals("Recolector01") && claveIngresada.equals("5678");
+                if (loginValidoBD || loginPorDefecto || loginRecolector) {
                     String nombreUsuarioReal = loginValidoBD
                             ? dbHelper.obtenerNombreUsuarioPorCredencial(usuarioIngresado)
                             : usuarioIngresado;
-                    String rolUsuario = loginValidoBD
-                            ? dbHelper.obtenerRolPorCredencial(usuarioIngresado)
-                            : ROL_ADMIN;
+                    String rolUsuario;
+
+                    if (loginRecolector) {
+                        rolUsuario = ROL_RECOLECTOR;
+                    } else if (loginPorDefecto) {
+                        rolUsuario = ROL_ADMIN;
+                    } else {
+                        rolUsuario = dbHelper.obtenerRolPorCredencial(usuarioIngresado);
+                    }
 
                     SharedPreferences.Editor editor = preferences.edit();
                     editor.putString("usuario_actual", nombreUsuarioReal);
@@ -118,6 +156,9 @@ public class MainActivity extends AppCompatActivity {
                         editor.putBoolean("mantener_sesion", true);
                     } else {
                         editor.putBoolean("mantener_sesion", false);
+                        editor.remove("clave");
+                        editor.remove("rol");
+                        editor.putBoolean("mantener_sesion", false);
                     }
                     editor.apply();
 
@@ -125,9 +166,10 @@ public class MainActivity extends AppCompatActivity {
                             "Acceso Concedido (" + rolUsuario + ")",
                             Toast.LENGTH_SHORT).show();
 
-                    Intent intent = new Intent(MainActivity.this, PrincipalActivity.class);
+                      abrirPantallaPorRol((rolUsuario));
+                     /*Intent intent = new Intent(MainActivity.this, PrincipalActivity.class);
                     startActivity(intent);
-                    finish();
+                    finish();*/
                 } else {
                     Toast.makeText(MainActivity.this, "Datos incorrectos",
                             Toast.LENGTH_SHORT).show();

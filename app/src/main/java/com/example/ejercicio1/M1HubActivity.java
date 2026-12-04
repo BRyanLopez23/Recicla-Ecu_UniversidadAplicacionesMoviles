@@ -56,7 +56,7 @@ public class M1HubActivity extends AppCompatActivity {
             Class<?> destino = null;
             if (itemId == R.id.m1_nav_inicio) {
                 destino = M1HubActivity.class;
-            } else if (itemId == R.id.m1_nav_cotizador) {
+            } else if (itemId == R.id.m1_nav_ordenes_activas) {
                 destino = M1CotizadorActivity.class;
             } else if (itemId == R.id.m1_nav_ordenes) {
                 destino = M1OrdenesActivity.class;

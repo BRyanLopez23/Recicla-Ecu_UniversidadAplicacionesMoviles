@@ -8,7 +8,7 @@
     android:background="@drawable/reciclaje02">
 
     <androidx.appcompat.widget.Toolbar
-        android:id="@+id/toolbarPrincipal"
+        android:id="@+id/toolbarRecolector"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/verde_primario"
@@ -112,7 +112,7 @@
 
                     <!-- Visible exclusivamente para usuarios con rol Administrador -->
                     <Button
-                        android:id="@+id/btnModuloGestionUsuarios"
+                        android:id="@+id/btnGestionUsuarios"
                         android:layout_width="match_parent"
                         android:layout_height="50dp"
                         android:layout_marginTop="12dp"
@@ -123,7 +123,7 @@
                         app:cornerRadius="12dp" />
 
                     <Button
-                        android:id="@+id/btnModuloPuntos"
+                        android:id="@+id/btnRegistro"
                         android:layout_width="match_parent"
                         android:layout_height="50dp"
                         android:layout_marginTop="10dp"
@@ -145,7 +145,7 @@
                         app:cornerRadius="12dp" />
 
                     <Button
-                        android:id="@+id/btnModuloUsuarioGeneral"
+                        android:id="@+id/btnCotizador"
                         android:layout_width="match_parent"
                         android:layout_height="50dp"
                         android:layout_marginTop="10dp"

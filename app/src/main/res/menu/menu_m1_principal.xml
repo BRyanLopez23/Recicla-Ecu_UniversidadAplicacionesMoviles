@@ -1,11 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="menu_m1_principal.xml" />
     <item
         android:id="@+id/m1_nav_inicio"
         android:icon="@android:drawable/ic_menu_view"
         android:title="@string/m1_menu_inicio" />
     <item
-        android:id="@+id/m1_nav_cotizador"
+        android:id="@+id/m1_nav_ordenes_activas"
         android:icon="@android:drawable/ic_menu_compass"
         android:title="@string/m1_menu_cotizador" />
     <item

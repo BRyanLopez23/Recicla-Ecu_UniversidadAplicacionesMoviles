@@ -23,8 +23,8 @@ import androidx.appcompat.widget.Toolbar;
 public class PrincipalActivity extends AppCompatActivity {
 
     TextView tvDatosSesion, tvResumenBD;
-    Button btnModuloGestionUsuarios, btnModuloPuntos, btnModuloRecolecciones,
-            btnModuloUsuarioGeneral, btnModuloPyme, btnIrAcercaDe, btnBorrarDatosPref;
+    Button btnGestionUsuarios, btnModuloPuntos, btnModuloRecolecciones, btnModuloPymes,
+            btnCotizador,btnIrAcercaDe, btnBorrarDatosPref;
 
     DatabaseHelper dbHelper;
     SharedPreferences preferences;
@@ -37,16 +37,16 @@ public class PrincipalActivity extends AppCompatActivity {
         dbHelper = new DatabaseHelper(this);
         preferences = getSharedPreferences(MainActivity.PREFS_NAME, Context.MODE_PRIVATE);
 
-        Toolbar toolbar = findViewById(R.id.toolbarPrincipal);
+        Toolbar toolbar = findViewById(R.id.toolbarRecolector);
         setSupportActionBar(toolbar);
 
         tvDatosSesion = findViewById(R.id.tvDatosSesion);
         tvResumenBD = findViewById(R.id.tvResumenBD);
-        btnModuloGestionUsuarios = findViewById(R.id.btnModuloGestionUsuarios);
-        btnModuloPuntos = findViewById(R.id.btnModuloPuntos);
+        btnGestionUsuarios = findViewById(R.id.btnGestionUsuarios);
+        btnModuloPuntos = findViewById(R.id.btnRegistro);
         btnModuloRecolecciones = findViewById(R.id.btnModuloRecolecciones);
-        btnModuloUsuarioGeneral = findViewById(R.id.btnModuloUsuarioGeneral);
-        btnModuloPyme = findViewById(R.id.btnModuloPyme);
+        btnModuloPymes = findViewById(R.id.btnModuloPyme);
+        btnCotizador = findViewById(R.id.btnCotizador);
         btnIrAcercaDe = findViewById(R.id.btnIrAcercaDe);
         btnBorrarDatosPref = findViewById(R.id.btnBorrarDatosPref);
 
@@ -66,16 +66,16 @@ public class PrincipalActivity extends AppCompatActivity {
 
         // Mostrar botón de Gestión de Usuarios únicamente si el rol es Administrador
         if (MainActivity.esAdministrador(this)) {
-            btnModuloGestionUsuarios.setVisibility(View.VISIBLE);
+            btnGestionUsuarios.setVisibility(View.VISIBLE);
             btnModuloPuntos.setText("Puntos de Reciclaje (CRUD)");
-            btnModuloGestionUsuarios.setOnClickListener(new View.OnClickListener() {
+            btnGestionUsuarios.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
                     startActivity(new Intent(PrincipalActivity.this, GestionUsuariosActivity.class));
                 }
             });
         } else {
-            btnModuloGestionUsuarios.setVisibility(View.GONE);
+            btnGestionUsuarios.setVisibility(View.GONE);
             btnModuloPuntos.setText("Consultar Puntos de Reciclaje");
         }
 
@@ -86,24 +86,18 @@ public class PrincipalActivity extends AppCompatActivity {
             }
         });
 
+        btnModuloPymes.setOnClickListener(v -> {
+            startActivity(new Intent(PrincipalActivity.this, M2PymeHubActivity.class));
+        });
+
+        btnCotizador.setOnClickListener(v -> {
+            startActivity(new Intent(PrincipalActivity.this, M2CotizadorActivity.class));
+        });
+
         btnModuloRecolecciones.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 startActivity(new Intent(PrincipalActivity.this, RecoleccionesActivity.class));
-            }
-        });
-
-        btnModuloUsuarioGeneral.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                startActivity(new Intent(PrincipalActivity.this, M1HubActivity.class));
-            }
-        });
-
-        btnModuloPyme.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                startActivity(new Intent(PrincipalActivity.this, M2PymeHubActivity.class));
             }
         });
 
@@ -173,12 +167,6 @@ public class PrincipalActivity extends AppCompatActivity {
             return true;
         } else if (id == R.id.menu_recolecciones) {
             startActivity(new Intent(PrincipalActivity.this, RecoleccionesActivity.class));
-            return true;
-        } else if (id == R.id.menu_usuario_general) {
-            startActivity(new Intent(PrincipalActivity.this, M1HubActivity.class));
-            return true;
-        } else if (id == R.id.menu_modulo_pyme) {
-            startActivity(new Intent(PrincipalActivity.this, M2PymeHubActivity.class));
             return true;
         } else if (id == R.id.menu_acerca_de) {
             startActivity(new Intent(PrincipalActivity.this, AcercaDe.class));

@@ -78,6 +78,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.execSQL(CREATE_TABLE_PUNTOS);
         db.execSQL(CREATE_TABLE_RECOLECCIONES);
 
+
         // Usuario 1 (Administrador): Grupo02 / 1357
         ContentValues adminInicial = buildUsuarioValues(
                 "0900000001", "Grupo02", "1357", "Administrador",
@@ -93,6 +94,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "Ecuatoriana", "Masculino", "Soltero/a", "15/05/2005", 3.0f
         );
         db.insert(TABLA_USUARIOS, null, usuarioComun);
+
+        ContentValues rolRecicladorprueba = buildUsuarioValues(
+                "0900000003", "Recolector01", "5678", "Recolector",
+                "Recolector 01", "Recicla-Ecu", 25,
+                "Ecuatoriana", "Hombre", "Soltero/a", "01/02/2003", 3.0f
+        );
+
+        db.insert(TABLA_USUARIOS, null, rolRecicladorprueba);
 
         // Puntos de reciclaje iniciales de ejemplo
         ContentValues punto1 = new ContentValues();
@@ -287,6 +296,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 null
         );
     }
+
 
     public Cursor obtenerPuntosActivos() {
         SQLiteDatabase db = this.getReadableDatabase();
